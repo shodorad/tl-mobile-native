@@ -1,0 +1,57 @@
+[
+  {
+    "id": "m1",
+    "vehicleId": "v2",
+    "category": "oil",
+    "label": "Oil Change",
+    "dueMileage": 41500,
+    "dueDate": "2026-05-15",
+    "lastServiceMileage": 38500,
+    "lastServiceDate": "2025-11-10",
+    "status": "due_soon"
+  },
+  {
+    "id": "m2",
+    "vehicleId": "v2",
+    "category": "tires",
+    "label": "Tire Rotation",
+    "dueMileage": 40000,
+    "dueDate": null,
+    "lastServiceMileage": 35000,
+    "lastServiceDate": "2025-07-20",
+    "status": "overdue"
+  },
+  {
+    "id": "m3",
+    "vehicleId": "v2",
+    "category": "registration",
+    "label": "Vehicle Registration",
+    "dueMileage": null,
+    "dueDate": "2026-06-30",
+    "lastServiceMileage": null,
+    "lastServiceDate": "2025-06-30",
+    "status": "ok"
+  },
+  {
+    "id": "m4",
+    "vehicleId": "v1",
+    "category": "wipers",
+    "label": "Wiper Blades",
+    "dueMileage": null,
+    "dueDate": "2026-10-01",
+    "lastServiceMileage": null,
+    "lastServiceDate": "2025-10-01",
+    "status": "ok"
+  },
+  {
+    "id": "m5",
+    "vehicleId": "v2",
+    "category": "fluids",
+    "label": "Brake Fluid Check",
+    "dueMileage": 45000,
+    "dueDate": null,
+    "lastServiceMileage": 30000,
+    "lastServiceDate": "2024-12-05",
+    "status": "ok"
+  }
+]

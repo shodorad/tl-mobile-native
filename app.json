@@ -1,30 +1,44 @@
 {
   "expo": {
-    "name": "tracklynk-lite",
+    "name": "Tracklynk",
     "slug": "tracklynk-lite",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0A0A0A"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.traklynk.lite",
+      "config": {
+        "googleMapsApiKey": "AIzaSyBazkj7G8w3qallnuPFkKZYlnbHCn-3YIA"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0A0A0A"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.traklynk.lite",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBazkj7G8w3qallnuPFkKZYlnbHCn-3YIA"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-location",
+      "expo-notifications"
+    ]
   }
 }

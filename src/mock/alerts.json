@@ -1,0 +1,60 @@
+[
+  {
+    "id": "a1",
+    "vehicleId": "v2",
+    "type": "check_engine",
+    "severity": "critical",
+    "message": "Check engine light detected on Honda Civic",
+    "timestamp": "2026-04-28T08:15:00Z",
+    "read": false,
+    "location": { "lat": 37.8044, "lng": -122.2711 }
+  },
+  {
+    "id": "a2",
+    "vehicleId": "v2",
+    "type": "speeding",
+    "severity": "warning",
+    "message": "Honda Civic exceeded speed limit by 16 mph on I-880 N",
+    "timestamp": "2026-04-28T07:36:00Z",
+    "read": false,
+    "location": { "lat": 37.8025, "lng": -122.2700 }
+  },
+  {
+    "id": "a3",
+    "vehicleId": "v2",
+    "type": "hard_braking",
+    "severity": "warning",
+    "message": "Hard braking event detected on Honda Civic",
+    "timestamp": "2026-04-28T07:55:00Z",
+    "read": true,
+    "location": { "lat": 37.8040, "lng": -122.2711 }
+  },
+  {
+    "id": "a4",
+    "vehicleId": "v1",
+    "type": "engine_on",
+    "severity": "info",
+    "message": "Tesla Model 3 engine started",
+    "timestamp": "2026-04-28T08:02:00Z",
+    "read": true
+  },
+  {
+    "id": "a5",
+    "vehicleId": "v1",
+    "type": "engine_off",
+    "severity": "info",
+    "message": "Tesla Model 3 parked at Market St & 4th St, San Francisco",
+    "timestamp": "2026-04-28T08:34:00Z",
+    "read": true,
+    "location": { "lat": 37.7749, "lng": -122.4194 }
+  },
+  {
+    "id": "a6",
+    "vehicleId": "v2",
+    "type": "engine_on",
+    "severity": "info",
+    "message": "Honda Civic engine started",
+    "timestamp": "2026-04-28T07:30:00Z",
+    "read": true
+  }
+]

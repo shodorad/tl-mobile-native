@@ -1,0 +1,33 @@
+[
+  {
+    "vehicleId": "v1",
+    "timestamp": "2026-04-28T10:45:00Z",
+    "fuelLevel": null,
+    "batteryVoltage": 12.6,
+    "engineRPM": null,
+    "coolantTemp": null,
+    "dtcCodes": [],
+    "checkEngineLight": false
+  },
+  {
+    "vehicleId": "v2",
+    "timestamp": "2026-04-28T10:47:00Z",
+    "fuelLevel": 68,
+    "batteryVoltage": 14.1,
+    "engineRPM": 1850,
+    "coolantTemp": 92,
+    "dtcCodes": [
+      {
+        "code": "P0420",
+        "description": "Catalyst System Efficiency Below Threshold (Bank 1)",
+        "severity": "medium"
+      },
+      {
+        "code": "P0171",
+        "description": "System Too Lean (Bank 1) — likely a vacuum leak or dirty MAF sensor",
+        "severity": "low"
+      }
+    ],
+    "checkEngineLight": true
+  }
+]

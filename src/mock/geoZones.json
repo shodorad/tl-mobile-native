@@ -1,0 +1,32 @@
+[
+  {
+    "id": "gz1",
+    "vehicleId": "v1",
+    "name": "Home",
+    "center": { "lat": 37.7590, "lng": -122.4020 },
+    "radius": 200,
+    "alertOnEntry": true,
+    "alertOnExit": true,
+    "active": true
+  },
+  {
+    "id": "gz2",
+    "vehicleId": "v1",
+    "name": "Work",
+    "center": { "lat": 37.7749, "lng": -122.4194 },
+    "radius": 300,
+    "alertOnEntry": false,
+    "alertOnExit": true,
+    "active": true
+  },
+  {
+    "id": "gz3",
+    "vehicleId": "v2",
+    "name": "School Zone",
+    "center": { "lat": 37.7980, "lng": -122.2660 },
+    "radius": 500,
+    "alertOnEntry": true,
+    "alertOnExit": false,
+    "active": false
+  }
+]

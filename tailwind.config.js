@@ -1,0 +1,53 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./App.{js,jsx,ts,tsx}', './src/**/*.{js,jsx,ts,tsx}'],
+  presets: [require('nativewind/preset')],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#C8FF00',
+        'primary-dark': '#A8D600',
+        background: '#0A0A0A',
+        surface: '#141414',
+        'surface-2': '#1C1C1C',
+        border: '#2A2A2A',
+        'text-primary': '#FFFFFF',
+        'text-secondary': '#8A8A8A',
+        'text-muted': '#555555',
+        'alert-red': '#E74C3C',
+        'alert-amber': '#F5A623',
+        'success-green': '#2ECC71',
+        'speed-green': '#2ECC71',
+        'speed-yellow': '#F5A623',
+        'speed-red': '#E74C3C',
+      },
+      fontSize: {
+        display: ['28px', { fontWeight: '700' }],
+        heading: ['22px', { fontWeight: '700' }],
+        title: ['18px', { fontWeight: '600' }],
+        body: ['15px', { fontWeight: '400' }],
+        label: ['13px', { fontWeight: '500' }],
+        caption: ['11px', { fontWeight: '400' }],
+        data: ['24px', { fontWeight: '700' }],
+        micro: ['10px', { fontWeight: '600', letterSpacing: '1px' }],
+      },
+      borderRadius: {
+        sm: '8px',
+        md: '12px',
+        lg: '16px',
+        xl: '24px',
+        pill: '999px',
+      },
+      spacing: {
+        xs: '4px',
+        sm: '8px',
+        md: '16px',
+        lg: '24px',
+        xl: '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+    },
+  },
+  plugins: [],
+};

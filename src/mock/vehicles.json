@@ -1,0 +1,40 @@
+[
+  {
+    "id": "v1",
+    "name": "Tesla Model 3",
+    "make": "Tesla",
+    "model": "Model 3",
+    "year": 2022,
+    "licensePlate": "7TRK123",
+    "status": "parked",
+    "location": {
+      "lat": 37.7749,
+      "lng": -122.4194,
+      "address": "Market St & 4th St, San Francisco, CA",
+      "updatedAt": "2026-04-28T10:45:00Z"
+    },
+    "speed": 0,
+    "batteryVoltage": 12.6,
+    "fuelLevel": null,
+    "odometer": 24831
+  },
+  {
+    "id": "v2",
+    "name": "Honda Civic",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2020,
+    "licensePlate": "3TRK456",
+    "status": "moving",
+    "location": {
+      "lat": 37.8044,
+      "lng": -122.2711,
+      "address": "Telegraph Ave, Oakland, CA",
+      "updatedAt": "2026-04-28T10:47:00Z"
+    },
+    "speed": 34,
+    "batteryVoltage": 14.1,
+    "fuelLevel": 68,
+    "odometer": 41209
+  }
+]
