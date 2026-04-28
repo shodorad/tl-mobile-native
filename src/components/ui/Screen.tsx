@@ -17,11 +17,14 @@ export default function Screen({
 }: ScreenProps) {
   const inner = scrollable ? (
     <ScrollView
+      style={{ flex: 1 }}
       showsVerticalScrollIndicator={false}
       contentContainerStyle={[
         { flexGrow: 1 },
         !noPadding && { paddingHorizontal: 16 },
+        style,
       ]}
+      keyboardShouldPersistTaps="handled"
     >
       {children}
     </ScrollView>

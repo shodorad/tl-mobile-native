@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -81,21 +81,26 @@ export default function ScanDeviceScreen({ navigation }: Props) {
   const [scanState, setScanState] = useState<ScanState>('idle');
   const [devices, setDevices] = useState<MockDevice[]>([]);
   const [selectedDevice, setSelectedDevice] = useState<MockDevice | null>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(() => {
+    return () => { timers.current.forEach(clearTimeout); };
+  }, []);
 
   const startScan = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
     setScanState('scanning');
     setDevices([]);
-    setTimeout(() => setDevices([MOCK_DEVICES[0]]), 1200);
-    setTimeout(() => setDevices(MOCK_DEVICES), 2400);
-    setTimeout(() => setScanState('found'), 2500);
+    timers.current.push(setTimeout(() => setDevices([MOCK_DEVICES[0]]), 1200));
+    timers.current.push(setTimeout(() => setDevices(MOCK_DEVICES), 2400));
+    timers.current.push(setTimeout(() => setScanState('found'), 2500));
   };
 
   const connectDevice = (device: MockDevice) => {
     setSelectedDevice(device);
     setScanState('connecting');
-    setTimeout(() => {
-      setScanState('connected');
-    }, 1800);
+    timers.current.push(setTimeout(() => setScanState('connected'), 1800));
   };
 
   const stateLabels: Record<ScanState, string> = {

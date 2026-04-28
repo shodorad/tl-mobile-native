@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useCallback, memo } from 'react';
 import { View, ActivityIndicator, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
@@ -23,7 +23,7 @@ const MAP_DARK_STYLE = [
   { featureType: 'transit', stylers: [{ visibility: 'off' }] },
 ];
 
-function VehicleMarker({ vehicle }: { vehicle: Vehicle }) {
+const VehicleMarker = memo(function VehicleMarker({ vehicle }: { vehicle: Vehicle }) {
   const dotColor =
     vehicle.status === 'moving'
       ? '#2ECC71'
@@ -73,7 +73,7 @@ function VehicleMarker({ vehicle }: { vehicle: Vehicle }) {
       />
     </View>
   );
-}
+});
 
 export default function HomeScreen() {
   const { data: vehicles, isLoading, isError } = useVehicles();
@@ -83,7 +83,7 @@ export default function HomeScreen() {
 
   const vehicle = vehicles?.find((v) => v.id === selectedId) ?? vehicles?.[0];
 
-  const handleSelectVehicle = (v: Vehicle) => {
+  const handleSelectVehicle = useCallback((v: Vehicle) => {
     setSelected(v.id);
     mapRef.current?.animateToRegion(
       {
@@ -94,7 +94,7 @@ export default function HomeScreen() {
       },
       600,
     );
-  };
+  }, [setSelected]);
 
   return (
     <View style={{ flex: 1, backgroundColor: '#0A0A0A' }}>

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useMemo } from 'react';
 import { View, ScrollView, ActivityIndicator, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
@@ -42,12 +42,14 @@ export default function TripDetailScreen({ route, navigation }: Props) {
   const sheetHeight = useSharedValue(280);
   const [expanded, setExpanded] = useState(false);
   const sheetStyle = useAnimatedStyle(() => ({
-    height: withTiming(sheetHeight.value, { duration: 300 }),
+    height: sheetHeight.value,
   }));
 
   const toggleSheet = () => {
-    sheetHeight.value = expanded ? 280 : 480;
-    setExpanded((e) => !e);
+    setExpanded((prev) => {
+      sheetHeight.value = withTiming(prev ? 280 : 480, { duration: 300 });
+      return !prev;
+    });
   };
 
   if (isLoading) {
@@ -66,7 +68,7 @@ export default function TripDetailScreen({ route, navigation }: Props) {
     );
   }
 
-  const segments = buildPolylineSegments(trip.route);
+  const segments = useMemo(() => buildPolylineSegments(trip.route), [trip.route]);
   const hasRoute = trip.route.length > 1;
 
   // Compute bounds to fit map to route

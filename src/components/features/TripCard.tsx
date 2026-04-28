@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Pressable, View } from 'react-native';
 import { Trip } from '../../types/models';
 import AppText from '../ui/AppText';
@@ -10,7 +10,7 @@ interface TripCardProps {
   onPress: () => void;
 }
 
-function SafetyRing({ score }: { score: number }) {
+const SafetyRing = memo(function SafetyRing({ score }: { score: number }) {
   const color = score >= 90 ? '#2ECC71' : score >= 75 ? '#F5A623' : '#E74C3C';
   return (
     <View
@@ -29,9 +29,9 @@ function SafetyRing({ score }: { score: number }) {
       </AppText>
     </View>
   );
-}
+});
 
-export default function TripCard({ trip, onPress }: TripCardProps) {
+const TripCard = memo(function TripCard({ trip, onPress }: TripCardProps) {
   const date = new Date(trip.startTime);
   const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const dateStr = date.toLocaleDateString([], { month: 'short', day: 'numeric' });
@@ -70,4 +70,6 @@ export default function TripCard({ trip, onPress }: TripCardProps) {
       </AppCard>
     </Pressable>
   );
-}
+});
+
+export default TripCard;
